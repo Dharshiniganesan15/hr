@@ -43,6 +43,48 @@ const jsonDb = {
     const data = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
 
     if (sql.includes('SELECT')) {
+      if (sql.includes('FROM tickets')) {
+        const enrich = (ticket) => {
+          const owner = data.users.find((u) => String(u.id) === String(ticket.employee_id));
+          return {
+            ...ticket,
+            first_name: owner?.first_name || null,
+            last_name: owner?.last_name || null,
+            emp_number: owner?.employee_id || null
+          };
+        };
+
+        if (sql.includes('COUNT(*)') && sql.includes('status')) {
+          const t = data.tickets;
+          return [[{
+            total: t.length,
+            open: t.filter((x) => x.status === 'open').length,
+            in_progress: t.filter((x) => x.status === 'in_progress').length,
+            resolved: t.filter((x) => x.status === 'resolved').length,
+            closed: t.filter((x) => x.status === 'closed').length
+          }]];
+        }
+
+        if (sql.includes('GROUP BY category')) {
+          const counts = {};
+          data.tickets.forEach((t) => {
+            counts[t.category] = (counts[t.category] || 0) + 1;
+          });
+          return [Object.entries(counts).map(([category, count]) => ({ category, count }))];
+        }
+
+        if (sql.includes('t.id = ?')) {
+          const ticket = data.tickets.find((t) => String(t.id) === String(params[params.length - 1]));
+          return [ticket ? [enrich(ticket)] : []];
+        }
+
+        let list = data.tickets.slice();
+        if (sql.includes('t.employee_id = ?')) {
+          list = list.filter((t) => String(t.employee_id) === String(params[params.length - 1]));
+        }
+        list.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+        return [list.map(enrich)];
+      }
       if (sql.includes('users') && sql.includes('email')) {
         return [data.users.filter((u) => u.email === params[0])];
       }
@@ -99,7 +141,21 @@ const jsonDb = {
             last_asked: new Date().toISOString()
           };
         } else {
-          record = { id: newId, ...params };
+          const columnMatch = sql.match(/INSERT INTO \w+\s*\(([^)]+)\)/i);
+          if (columnMatch) {
+            const columns = columnMatch[1].split(',').map((c) => c.trim());
+            columns.forEach((col, idx) => {
+              record[col] = params[idx];
+            });
+          } else {
+            record = { id: newId, ...params };
+          }
+
+          if (table === 'tickets') {
+            if (record.status === undefined) record.status = 'open';
+            record.created_at = new Date().toISOString();
+            record.updated_at = new Date().toISOString();
+          }
         }
 
         data[table].push(record);

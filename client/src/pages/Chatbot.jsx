@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Send, Bot, User, Sparkles, Clock } from 'lucide-react'
+import { Send, Bot, User, Sparkles, Clock, Ticket, CheckCircle } from 'lucide-react'
 import axios from 'axios'
 import { useAuth } from '../context/AuthContext'
 
@@ -15,6 +15,9 @@ export default function Chatbot() {
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [suggestions, setSuggestions] = useState([])
+  const [ticketFormFor, setTicketFormFor] = useState(null)
+  const [ticketForm, setTicketForm] = useState({ subject: '', category: 'General', priority: 'medium', description: '' })
+  const [creatingTicket, setCreatingTicket] = useState(false)
   const messagesEndRef = useRef(null)
 
   const scrollToBottom = () => {
@@ -69,7 +72,9 @@ export default function Chatbot() {
         type: 'bot',
         text: response.data.answer,
         confidence: response.data.confidence,
-        sources: response.data.sources
+        sources: response.data.sources,
+        suggestTicket: response.data.suggestTicket,
+        sourceQuery: trimmed
       }
 
       setMessages((prev) => [...prev, botResponse])
@@ -96,6 +101,57 @@ export default function Chatbot() {
   const handleSuggestionClick = async (question) => {
     setInput(question)
     await sendMessage(question)
+  }
+
+  const openTicketForm = (message) => {
+    setTicketForm({
+      subject: message.sourceQuery || '',
+      category: 'General',
+      priority: 'medium',
+      description: ''
+    })
+    setTicketFormFor(message.id)
+  }
+
+  const handleCreateTicket = async (e, messageId) => {
+    e.preventDefault()
+    if (!ticketForm.subject.trim() || creatingTicket) return
+    setCreatingTicket(true)
+    try {
+      const response = await axios.post('http://localhost:5000/api/chatbot/ticket', {
+        userId: user?.id,
+        subject: ticketForm.subject,
+        description: ticketForm.description,
+        category: ticketForm.category,
+        priority: ticketForm.priority
+      })
+
+      setMessages((prev) => [
+        ...prev.map((m) => (m.id === messageId ? { ...m, ticketCreated: true } : m)),
+        {
+          id: Date.now() + 2,
+          type: 'bot',
+          text: `Your HR support ticket has been created. Reference: ${response.data.ticketNumber}. The HR team will review your request and get back to you. You can track it on the Tickets page.`,
+          confidence: 1,
+          ticketConfirmation: true
+        }
+      ])
+      setTicketFormFor(null)
+    } catch (error) {
+      console.error('Error creating ticket:', error)
+      const apiError = error.response?.data?.error
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 2,
+          type: 'bot',
+          text: apiError || 'Sorry, I could not create the ticket right now. Please try again or use the Tickets page.',
+          confidence: 0
+        }
+      ])
+    } finally {
+      setCreatingTicket(false)
+    }
   }
 
   return (
@@ -160,6 +216,100 @@ export default function Chatbot() {
                         </div>
                       )}
                     </div>
+                  )}
+
+                  {message.type === 'bot' && message.suggestTicket && !message.ticketCreated && ticketFormFor !== message.id && (
+                    <button
+                      type="button"
+                      onClick={() => openTicketForm(message)}
+                      className="mt-3 inline-flex items-center gap-2 bg-blue-600 text-white text-sm px-3 py-2 rounded-lg hover:bg-blue-700"
+                    >
+                      <Ticket className="w-4 h-4" />
+                      Create HR support ticket
+                    </button>
+                  )}
+
+                  {message.type === 'bot' && message.ticketConfirmation && (
+                    <div className="mt-2 flex items-center text-xs text-green-600">
+                      <CheckCircle className="w-3 h-3 mr-1" />
+                      Ticket submitted
+                    </div>
+                  )}
+
+                  {message.type === 'bot' && ticketFormFor === message.id && (
+                    <form
+                      onSubmit={(e) => handleCreateTicket(e, message.id)}
+                      className="mt-3 border rounded-lg p-3 bg-white space-y-3 max-w-md"
+                    >
+                      <p className="text-sm font-semibold text-gray-900 flex items-center">
+                        <Ticket className="w-4 h-4 mr-2 text-blue-600" />
+                        New HR support ticket
+                      </p>
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Subject</label>
+                        <input
+                          type="text"
+                          value={ticketForm.subject}
+                          onChange={(e) => setTicketForm({ ...ticketForm, subject: e.target.value })}
+                          className="w-full border rounded-lg px-3 py-2 text-sm"
+                          required
+                        />
+                      </div>
+                      <div className="flex gap-3">
+                        <div className="flex-1">
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Category</label>
+                          <select
+                            value={ticketForm.category}
+                            onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
+                            className="w-full border rounded-lg px-3 py-2 text-sm"
+                          >
+                            <option value="General">General</option>
+                            <option value="Leave">Leave</option>
+                            <option value="Benefits">Benefits</option>
+                            <option value="Equipment">Equipment</option>
+                            <option value="Remote Work">Remote Work</option>
+                            <option value="Payroll">Payroll</option>
+                          </select>
+                        </div>
+                        <div className="flex-1">
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Priority</label>
+                          <select
+                            value={ticketForm.priority}
+                            onChange={(e) => setTicketForm({ ...ticketForm, priority: e.target.value })}
+                            className="w-full border rounded-lg px-3 py-2 text-sm"
+                          >
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Description (optional)</label>
+                        <textarea
+                          value={ticketForm.description}
+                          onChange={(e) => setTicketForm({ ...ticketForm, description: e.target.value })}
+                          className="w-full border rounded-lg px-3 py-2 text-sm h-20"
+                          placeholder="Add any extra details for the HR team..."
+                        />
+                      </div>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setTicketFormFor(null)}
+                          className="flex-1 px-3 py-2 border rounded-lg text-sm hover:bg-gray-50"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={creatingTicket}
+                          className="flex-1 bg-blue-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-blue-700 disabled:opacity-50"
+                        >
+                          {creatingTicket ? 'Submitting...' : 'Submit ticket'}
+                        </button>
+                      </div>
+                    </form>
                   )}
                 </div>
               </div>

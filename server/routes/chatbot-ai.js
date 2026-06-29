@@ -165,6 +165,19 @@ async function generateWithModel(apiKey, modelName, query, policyContext) {
   };
 }
 
+const CREATE_TICKET_INTENT = /\b(create|raise|open|file|log|submit|register)\b[^.?!]*\bticket\b/i;
+const TICKET_FALLBACK_MARKERS = [
+  "couldn't find this information",
+  'create an hr support ticket',
+  'hr support ticket'
+];
+
+function shouldSuggestTicket(answer, relevantPoliciesCount) {
+  if (relevantPoliciesCount === 0) return true;
+  const lower = answer.toLowerCase();
+  return TICKET_FALLBACK_MARKERS.some((marker) => lower.includes(marker));
+}
+
 async function generateAIResponse(query) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -182,7 +195,9 @@ async function generateAIResponse(query) {
 
   for (const modelName of [...new Set(MODEL_FALLBACKS)]) {
     try {
-      return await generateWithModel(apiKey, modelName, query, policyContext);
+      const response = await generateWithModel(apiKey, modelName, query, policyContext);
+      response.suggestTicket = shouldSuggestTicket(response.answer, relevantPolicies.length);
+      return response;
     } catch (error) {
       lastError = error;
       const message = error?.message || '';
@@ -238,11 +253,22 @@ router.post('/chat', async (req, res) => {
       return res.status(400).json({ error: 'Query is required' });
     }
 
-    const response = await generateAIResponse(query.trim());
+    const trimmedQuery = query.trim();
+
+    if (CREATE_TICKET_INTENT.test(trimmedQuery)) {
+      return res.json({
+        answer: "Sure — I can raise an HR support ticket for you. Please review the details below, edit anything you'd like, and confirm to submit it to the HR team.",
+        confidence: 1,
+        sources: [],
+        suggestTicket: true
+      });
+    }
+
+    const response = await generateAIResponse(trimmedQuery);
 
     if (userId) {
       try {
-        await saveChatHistory(userId, query.trim(), response);
+        await saveChatHistory(userId, trimmedQuery, response);
       } catch (dbError) {
         console.error('Error saving chat history:', dbError);
       }
@@ -252,7 +278,8 @@ router.post('/chat', async (req, res) => {
       answer: response.answer,
       confidence: response.confidence,
       sources: response.sources,
-      model: response.model
+      model: response.model,
+      suggestTicket: response.suggestTicket || false
     });
   } catch (error) {
     console.error('Chat error:', error);
@@ -260,6 +287,40 @@ router.post('/chat', async (req, res) => {
     res.status(status).json({
       error: formatApiError(error)
     });
+  }
+});
+
+router.post('/ticket', async (req, res) => {
+  try {
+    const { userId, subject, description, category, priority } = req.body;
+
+    if (!subject?.trim()) {
+      return res.status(400).json({ error: 'A ticket subject is required' });
+    }
+
+    const ticketNumber = `TKT-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+
+    await pool.query(
+      `INSERT INTO tickets (ticket_number, employee_id, category, subject, description, priority, status)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        ticketNumber,
+        userId || null,
+        category?.trim() || 'General',
+        subject.trim(),
+        description?.trim() || subject.trim(),
+        priority || 'medium',
+        'open'
+      ]
+    );
+
+    res.status(201).json({
+      ticketNumber,
+      message: 'HR support ticket created successfully'
+    });
+  } catch (error) {
+    console.error('Create ticket from chatbot error:', error);
+    res.status(500).json({ error: 'Could not create the HR support ticket. Please try again.' });
   }
 });
 

@@ -82,15 +82,21 @@ router.get('/:id', async (req, res) => {
 // Create new ticket
 router.post('/', async (req, res) => {
   try {
-    const { employeeId, category, subject, description, priority } = req.body;
+    const employeeId = req.body.employeeId ?? req.body.employee_id;
+    const subject = req.body.subject ?? req.body.title;
+    const { category, description, priority } = req.body;
+
+    if (!subject?.trim()) {
+      return res.status(400).json({ error: 'A ticket subject is required' });
+    }
 
     // Generate ticket number
     const ticketNumber = `TKT-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 
     const [result] = await pool.query(
-      `INSERT INTO tickets (ticket_number, employee_id, category, subject, description, priority)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [ticketNumber, employeeId, category, subject, description, priority]
+      `INSERT INTO tickets (ticket_number, employee_id, category, subject, description, priority, status)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [ticketNumber, employeeId || null, category || 'General', subject.trim(), description || subject.trim(), priority || 'medium', 'open']
     );
 
     res.status(201).json({ id: result.insertId, ticketNumber, message: 'Ticket created successfully' });
