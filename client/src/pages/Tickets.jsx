@@ -257,7 +257,7 @@ export default function Tickets() {
                     {getStatusIcon(ticket.status)}
                     <div className="ml-3 flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-gray-900">{ticket.title}</h3>
+                        <h3 className="font-semibold text-gray-900">{ticket.subject || ticket.title}</h3>
                         <span className={`px-2 py-0.5 rounded-full text-xs ${getPriorityColor(ticket.priority)}`}>
                           {ticket.priority}
                         </span>

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Send, Bot, User, Sparkles, Clock } from 'lucide-react'
+import { Send, Bot, User, Sparkles, Clock, Ticket, CheckCircle, ThumbsUp, ThumbsDown } from 'lucide-react'
 import axios from 'axios'
 import { useAuth } from '../context/AuthContext'
 
@@ -15,7 +15,12 @@ export default function Chatbot() {
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [suggestions, setSuggestions] = useState([])
+  const [ticketFormFor, setTicketFormFor] = useState(null)
+  const [ticketForm, setTicketForm] = useState({ subject: '', category: 'General', priority: 'medium', description: '' })
+  const [creatingTicket, setCreatingTicket] = useState(false)
   const messagesEndRef = useRef(null)
+
+  const employeeName = user ? [user.firstName, user.lastName].filter(Boolean).join(' ').trim() || user.email : 'Employee'
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -61,7 +66,8 @@ export default function Chatbot() {
     try {
       const response = await axios.post('http://localhost:5000/api/chatbot/chat', {
         query: trimmed,
-        userId: user?.id
+        userId: user?.id,
+        employeeName
       })
 
       const botResponse = {
@@ -69,7 +75,11 @@ export default function Chatbot() {
         type: 'bot',
         text: response.data.answer,
         confidence: response.data.confidence,
-        sources: response.data.sources
+        sources: response.data.sources,
+        suggestTicket: response.data.suggestTicket,
+        isFollowUp: response.data.isFollowUp,
+        chatId: response.data.chatId,
+        sourceQuery: trimmed
       }
 
       setMessages((prev) => [...prev, botResponse])
@@ -88,6 +98,15 @@ export default function Chatbot() {
     }
   }
 
+  const handleFeedback = async (messageId, chatId, rating) => {
+    setMessages((prev) => prev.map((m) => (m.id === messageId ? { ...m, feedback: rating } : m)))
+    try {
+      await axios.post('http://localhost:5000/api/chatbot/feedback', { chatId, rating })
+    } catch (error) {
+      console.error('Error sending feedback:', error)
+    }
+  }
+
   const handleSend = async (e) => {
     e.preventDefault()
     await sendMessage(input)
@@ -96,6 +115,65 @@ export default function Chatbot() {
   const handleSuggestionClick = async (question) => {
     setInput(question)
     await sendMessage(question)
+  }
+
+  const openTicketForm = (message) => {
+    setTicketForm({
+      subject: message.sourceQuery || '',
+      category: 'General',
+      priority: 'medium',
+      description: ''
+    })
+    setTicketFormFor(message.id)
+  }
+
+  const handleCreateTicket = async (e, messageId) => {
+    e.preventDefault()
+    if (!ticketForm.subject.trim() || creatingTicket) return
+    setCreatingTicket(true)
+    try {
+      const chatHistory = messages
+        .filter((m) => m.type === 'user' || m.type === 'bot')
+        .slice(-10)
+        .map((m) => ({ role: m.type === 'user' ? 'employee' : 'assistant', text: m.text }))
+
+      const response = await axios.post('http://localhost:5000/api/chatbot/ticket', {
+        userId: user?.id,
+        employeeName,
+        question: ticketForm.subject,
+        subject: ticketForm.subject,
+        description: ticketForm.description,
+        category: ticketForm.category,
+        priority: ticketForm.priority,
+        chatHistory
+      })
+
+      setMessages((prev) => [
+        ...prev.map((m) => (m.id === messageId ? { ...m, ticketCreated: true } : m)),
+        {
+          id: Date.now() + 2,
+          type: 'bot',
+          text: `Your HR support ticket has been created. Reference: ${response.data.ticketNumber}. The HR team will review your request and get back to you. You can track it on the Tickets page.`,
+          confidence: 1,
+          ticketConfirmation: true
+        }
+      ])
+      setTicketFormFor(null)
+    } catch (error) {
+      console.error('Error creating ticket:', error)
+      const apiError = error.response?.data?.error
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 2,
+          type: 'bot',
+          text: apiError || 'Sorry, I could not create the ticket right now. Please try again or use the Tickets page.',
+          confidence: 0
+        }
+      ])
+    } finally {
+      setCreatingTicket(false)
+    }
   }
 
   return (
@@ -160,6 +238,135 @@ export default function Chatbot() {
                         </div>
                       )}
                     </div>
+                  )}
+
+                  {message.type === 'bot' && message.chatId && !message.suggestTicket && !message.isFollowUp && (
+                    <div className="mt-2 flex items-center gap-2">
+                      {message.feedback ? (
+                        <span className="text-xs text-gray-500 flex items-center gap-1">
+                          {message.feedback === 'helpful' ? (
+                            <ThumbsUp className="w-3 h-3 text-green-600" />
+                          ) : (
+                            <ThumbsDown className="w-3 h-3 text-red-500" />
+                          )}
+                          Thanks for your feedback
+                        </span>
+                      ) : (
+                        <>
+                          <span className="text-xs text-gray-400">Was this helpful?</span>
+                          <button
+                            type="button"
+                            onClick={() => handleFeedback(message.id, message.chatId, 'helpful')}
+                            className="p-1 rounded hover:bg-green-50 text-gray-400 hover:text-green-600"
+                            aria-label="Helpful"
+                          >
+                            <ThumbsUp className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleFeedback(message.id, message.chatId, 'not_helpful')}
+                            className="p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500"
+                            aria-label="Not helpful"
+                          >
+                            <ThumbsDown className="w-4 h-4" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  )}
+
+                  {message.type === 'bot' && message.suggestTicket && !message.ticketCreated && ticketFormFor !== message.id && (
+                    <button
+                      type="button"
+                      onClick={() => openTicketForm(message)}
+                      className="mt-3 inline-flex items-center gap-2 bg-blue-600 text-white text-sm px-3 py-2 rounded-lg hover:bg-blue-700"
+                    >
+                      <Ticket className="w-4 h-4" />
+                      Create HR support ticket
+                    </button>
+                  )}
+
+                  {message.type === 'bot' && message.ticketConfirmation && (
+                    <div className="mt-2 flex items-center text-xs text-green-600">
+                      <CheckCircle className="w-3 h-3 mr-1" />
+                      Ticket submitted
+                    </div>
+                  )}
+
+                  {message.type === 'bot' && ticketFormFor === message.id && (
+                    <form
+                      onSubmit={(e) => handleCreateTicket(e, message.id)}
+                      className="mt-3 border rounded-lg p-3 bg-white space-y-3 max-w-md"
+                    >
+                      <p className="text-sm font-semibold text-gray-900 flex items-center">
+                        <Ticket className="w-4 h-4 mr-2 text-blue-600" />
+                        New HR support ticket
+                      </p>
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Subject</label>
+                        <input
+                          type="text"
+                          value={ticketForm.subject}
+                          onChange={(e) => setTicketForm({ ...ticketForm, subject: e.target.value })}
+                          className="w-full border rounded-lg px-3 py-2 text-sm"
+                          required
+                        />
+                      </div>
+                      <div className="flex gap-3">
+                        <div className="flex-1">
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Category</label>
+                          <select
+                            value={ticketForm.category}
+                            onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
+                            className="w-full border rounded-lg px-3 py-2 text-sm"
+                          >
+                            <option value="General">General</option>
+                            <option value="Leave">Leave</option>
+                            <option value="Benefits">Benefits</option>
+                            <option value="Equipment">Equipment</option>
+                            <option value="Remote Work">Remote Work</option>
+                            <option value="Payroll">Payroll</option>
+                          </select>
+                        </div>
+                        <div className="flex-1">
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Priority</label>
+                          <select
+                            value={ticketForm.priority}
+                            onChange={(e) => setTicketForm({ ...ticketForm, priority: e.target.value })}
+                            className="w-full border rounded-lg px-3 py-2 text-sm"
+                          >
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Description (optional)</label>
+                        <textarea
+                          value={ticketForm.description}
+                          onChange={(e) => setTicketForm({ ...ticketForm, description: e.target.value })}
+                          className="w-full border rounded-lg px-3 py-2 text-sm h-20"
+                          placeholder="Add any extra details for the HR team..."
+                        />
+                      </div>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setTicketFormFor(null)}
+                          className="flex-1 px-3 py-2 border rounded-lg text-sm hover:bg-gray-50"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={creatingTicket}
+                          className="flex-1 bg-blue-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-blue-700 disabled:opacity-50"
+                        >
+                          {creatingTicket ? 'Submitting...' : 'Submit ticket'}
+                        </button>
+                      </div>
+                    </form>
                   )}
                 </div>
               </div>
