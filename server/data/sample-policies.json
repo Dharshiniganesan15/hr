@@ -1,0 +1,358 @@
+{
+  "policies": [
+    {
+      "id": 1,
+      "category": "leave",
+      "title": "Annual Leave Policy",
+      "content": "Full-time employees are entitled to 20 days of paid annual leave per year. Leave must be requested at least 2 weeks in advance through the HR Portal. Leave requests are subject to manager approval. Unused annual leave can be carried forward for up to 6 months into the next calendar year. Part-time employees receive pro-rated annual leave based on their working hours.",
+      "keywords": ["annual leave", "vacation", "yearly leave", "paid leave", "time off"],
+      "faqs": [
+        {
+          "question": "How many annual leave days do I get?",
+          "answer": "Full-time employees receive 20 days of paid annual leave per year. Part-time employees receive pro-rated leave based on their working hours."
+        },
+        {
+          "question": "How far in advance do I need to request annual leave?",
+          "answer": "Annual leave requests must be submitted at least 2 weeks in advance through the HR Portal for manager approval."
+        },
+        {
+          "question": "Can I carry forward unused annual leave?",
+          "answer": "Yes, unused annual leave can be carried forward for up to 6 months into the next calendar year."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "category": "leave",
+      "title": "Sick Leave Policy",
+      "content": "Employees are entitled to 10 paid sick days per year. For absences longer than 3 consecutive days, a medical certificate from a registered medical practitioner is required. Sick leave cannot be carried forward to the next year. Employees must notify their manager and HR as soon as possible when taking sick leave.",
+      "keywords": ["sick leave", "medical leave", "health leave", "illness", "medical certificate"],
+      "faqs": [
+        {
+          "question": "How many sick leave days do I get?",
+          "answer": "Employees are entitled to 10 paid sick days per year."
+        },
+        {
+          "question": "When do I need a medical certificate for sick leave?",
+          "answer": "A medical certificate is required for absences longer than 3 consecutive days."
+        },
+        {
+          "question": "Can sick leave be carried forward?",
+          "answer": "No, sick leave cannot be carried forward to the next year."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "category": "leave",
+      "title": "Casual Leave Policy",
+      "content": "Employees are entitled to 5 days of casual leave per year for personal matters that cannot be planned in advance. Casual leave is for short-term personal needs such as family emergencies, personal appointments, or other personal matters. Casual leave cannot be carried forward.",
+      "keywords": ["casual leave", "personal leave", "emergency leave", "short notice leave"],
+      "faqs": [
+        {
+          "question": "How many casual leave days do I have?",
+          "answer": "Employees are entitled to 5 days of casual leave per year."
+        },
+        {
+          "question": "What can I use casual leave for?",
+          "answer": "Casual leave is for personal matters that cannot be planned in advance, such as family emergencies, personal appointments, or other personal matters."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "category": "leave",
+      "title": "Maternity Leave Policy",
+      "content": "Eligible employees are entitled to 12 weeks of paid maternity leave. Leave can start up to 4 weeks before the expected due date. To be eligible, employees must have completed at least 6 months of continuous service. Employees must provide medical documentation confirming pregnancy and expected due date. Maternity leave includes 6 weeks of mandatory post-natal leave.",
+      "keywords": ["maternity leave", "pregnancy leave", "pregnant", "new mother", "post-natal"],
+      "faqs": [
+        {
+          "question": "What is the maternity leave policy?",
+          "answer": "Eligible employees are entitled to 12 weeks of paid maternity leave. Leave can start up to 4 weeks before the expected due date. Eligibility requires at least 6 months of continuous service."
+        },
+        {
+          "question": "How long is maternity leave?",
+          "answer": "Maternity leave is 12 weeks total, including 6 weeks of mandatory post-natal leave."
+        },
+        {
+          "question": "When can I start maternity leave?",
+          "answer": "Maternity leave can start up to 4 weeks before the expected due date."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "category": "leave",
+      "title": "Paternity Leave Policy",
+      "content": "Eligible employees are entitled to 2 weeks of paid paternity leave within the first 6 months of the child's birth or adoption. To be eligible, employees must have completed at least 6 months of continuous service. Paternity leave must be taken in one continuous block or two blocks of one week each.",
+      "keywords": ["paternity leave", "father leave", "new father", "adoption leave"],
+      "faqs": [
+        {
+          "question": "What is the paternity leave policy?",
+          "answer": "Eligible employees are entitled to 2 weeks of paid paternity leave within the first 6 months of the child's birth or adoption."
+        },
+        {
+          "question": "How long is paternity leave?",
+          "answer": "Paternity leave is 2 weeks total."
+        },
+        {
+          "question": "When can I take paternity leave?",
+          "answer": "Paternity leave must be taken within the first 6 months of the child's birth or adoption."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "category": "insurance",
+      "title": "Health Insurance Policy",
+      "content": "The company provides comprehensive health insurance coverage for all full-time employees and their dependents. The plan includes hospitalization, outpatient care, prescription drugs, and preventive care. Employees can enroll within 30 days of joining or during open enrollment period. The company covers 80% of premium costs, employees cover 20%. Pre-existing conditions are covered after 12 months of continuous coverage.",
+      "keywords": ["health insurance", "medical insurance", "health coverage", "medical coverage", "premium"],
+      "faqs": [
+        {
+          "question": "How can I claim medical insurance?",
+          "answer": "To claim medical insurance, submit your medical bills through the HR Portal or contact the insurance provider directly using your policy number. The company covers 80% of premium costs."
+        },
+        {
+          "question": "What does health insurance cover?",
+          "answer": "The health insurance plan includes hospitalization, outpatient care, prescription drugs, and preventive care for full-time employees and their dependents."
+        },
+        {
+          "question": "How much of the insurance premium does the company pay?",
+          "answer": "The company covers 80% of premium costs, while employees cover 20%."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "category": "insurance",
+      "title": "Dental and Vision Insurance",
+      "content": "Optional dental and vision insurance is available for full-time employees. Dental coverage includes preventive care, basic procedures, and major dental work. Vision coverage includes annual eye exams, prescription glasses, and contact lenses. Employees can enroll during open enrollment or within 30 days of a qualifying life event.",
+      "keywords": ["dental insurance", "vision insurance", "eye care", "dental care", "glasses"],
+      "faqs": [
+        {
+          "question": "Does the company provide dental insurance?",
+          "answer": "Yes, optional dental insurance is available for full-time employees, covering preventive care, basic procedures, and major dental work."
+        },
+        {
+          "question": "Does the company provide vision insurance?",
+          "answer": "Yes, optional vision insurance is available, covering annual eye exams, prescription glasses, and contact lenses."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "category": "wfh",
+      "title": "Work From Home Policy",
+      "content": "Remote work is available for eligible positions with manager approval. Standard remote work policy allows up to 2 days per week from home. Full-time remote arrangements require special approval from HR and department head. Employees must have a dedicated workspace and reliable internet connection. Company provides laptop and necessary equipment. Remote work employees must maintain regular business hours and be available for meetings.",
+      "keywords": ["work from home", "wfh", "remote work", "telecommute", "home office"],
+      "faqs": [
+        {
+          "question": "What are the work from home guidelines?",
+          "answer": "Standard remote work policy allows up to 2 days per week from home with manager approval. Full-time remote arrangements require special approval from HR and department head."
+        },
+        {
+          "question": "How many days can I work from home?",
+          "answer": "Eligible employees can work from home up to 2 days per week with manager approval."
+        },
+        {
+          "question": "What equipment does the company provide for remote work?",
+          "answer": "The company provides a laptop and necessary equipment for remote work. Employees must have a dedicated workspace and reliable internet connection."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "category": "travel",
+      "title": "Travel Policy",
+      "content": "Business travel must be approved by manager in advance. Company covers flight, accommodation, meals, and transportation expenses. Employees should book travel through approved vendors to receive corporate rates. Daily meal allowance is $75 per day. Accommodation allowance is up to $200 per night. Expense reports must be submitted within 30 days of travel completion.",
+      "keywords": ["travel policy", "business travel", "travel expenses", "travel allowance", "expense report"],
+      "faqs": [
+        {
+          "question": "What is the travel policy?",
+          "answer": "Business travel must be approved by manager in advance. The company covers flight, accommodation, meals, and transportation expenses with specific allowances: $75/day for meals and up to $200/night for accommodation."
+        },
+        {
+          "question": "What is the daily meal allowance for business travel?",
+          "answer": "The daily meal allowance for business travel is $75 per day."
+        },
+        {
+          "question": "How much is the accommodation allowance?",
+          "answer": "The accommodation allowance is up to $200 per night for business travel."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "category": "payroll",
+      "title": "Payroll Processing Policy",
+      "content": "Payroll is processed on the 25th of each month. If the 25th falls on a weekend or holiday, payment is made on the previous working day. Employees receive payslips via email on payday. Direct deposit is the standard payment method. Any payroll discrepancies must be reported within 5 business days of payment.",
+      "keywords": ["payroll", "salary", "payment", "payslip", "direct deposit", "payday"],
+      "faqs": [
+        {
+          "question": "When is payday?",
+          "answer": "Payroll is processed on the 25th of each month. If the 25th falls on a weekend or holiday, payment is made on the previous working day."
+        },
+        {
+          "question": "How is payroll processed?",
+          "answer": "Payroll is processed monthly on the 25th. Employees receive payslips via email and payment through direct deposit."
+        },
+        {
+          "question": "What should I do if there's a payroll discrepancy?",
+          "answer": "Any payroll discrepancies must be reported within 5 business days of payment to the HR department."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "category": "payroll",
+      "title": "Bonus Policy",
+      "content": "Performance bonuses are paid annually in December based on individual and company performance. Eligibility requires at least 6 months of service during the calendar year. Bonus amount is calculated as a percentage of base salary based on performance rating. Exceptional performers may receive up to 20% of base salary, while satisfactory performers receive up to 10%.",
+      "keywords": ["bonus", "performance bonus", "annual bonus", "year-end bonus"],
+      "faqs": [
+        {
+          "question": "When are bonuses paid?",
+          "answer": "Performance bonuses are paid annually in December based on individual and company performance."
+        },
+        {
+          "question": "How is bonus calculated?",
+          "answer": "Bonus is calculated as a percentage of base salary based on performance rating. Exceptional performers may receive up to 20%, satisfactory performers up to 10%."
+        },
+        {
+          "question": "Am I eligible for bonus?",
+          "answer": "Bonus eligibility requires at least 6 months of service during the calendar year."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "category": "general",
+      "title": "Working Hours Policy",
+      "content": "Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday, with a 1-hour lunch break. Flexible hours are available with manager approval. Core hours are 10:00 AM to 4:00 PM when all employees must be available. Overtime requires prior approval and is compensated at 1.5x the regular rate.",
+      "keywords": ["working hours", "work schedule", "office hours", "flexible hours", "overtime"],
+      "faqs": [
+        {
+          "question": "What are the working hours?",
+          "answer": "Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday, with a 1-hour lunch break. Core hours are 10:00 AM to 4:00 PM."
+        },
+        {
+          "question": "Are flexible hours available?",
+          "answer": "Yes, flexible hours are available with manager approval, but core hours from 10:00 AM to 4:00 PM must be maintained."
+        },
+        {
+          "question": "How is overtime compensated?",
+          "answer": "Overtime requires prior approval and is compensated at 1.5x the regular rate."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "category": "general",
+      "title": "Company Holidays",
+      "content": "Company holidays include: New Year's Day (January 1), Memorial Day (last Monday in May), Independence Day (July 4), Labor Day (first Monday in September), Thanksgiving (fourth Thursday in November), Christmas Day (December 25). Additional holidays may be announced based on local observances. Floating holidays are available for diverse cultural and religious observances.",
+      "keywords": ["holidays", "company holidays", "public holidays", "floating holidays"],
+      "faqs": [
+        {
+          "question": "What are the company holidays?",
+          "answer": "Company holidays include New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving, and Christmas Day. Additional holidays may be announced."
+        },
+        {
+          "question": "Are floating holidays available?",
+          "answer": "Yes, floating holidays are available for diverse cultural and religious observances."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "category": "general",
+      "title": "Resignation Policy",
+      "content": "Resignation notice period is 2 weeks for all employees. Submit resignation in writing to manager and HR. Exit interview is required before final day. Employees must return all company property including laptop, access cards, and equipment. Final paycheck includes payment for unused annual leave. Benefits continue through the notice period.",
+      "keywords": ["resignation", "quit", "notice period", "exit interview", "final paycheck"],
+      "faqs": [
+        {
+          "question": "What is the notice period for resignation?",
+          "answer": "The resignation notice period is 2 weeks for all employees."
+        },
+        {
+          "question": "How do I resign?",
+          "answer": "Submit your resignation in writing to your manager and HR. An exit interview is required before your final day."
+        },
+        {
+          "question": "What happens to my unused leave when I resign?",
+          "answer": "Your final paycheck includes payment for unused annual leave."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "category": "benefits",
+      "title": "Retirement Plan (401k)",
+      "content": "The company offers a 401k retirement plan with matching contributions. Employees are eligible after 3 months of service. The company matches 100% of employee contributions up to 4% of salary. Vesting schedule: 0% after 1 year, 25% after 2 years, 50% after 3 years, 75% after 4 years, 100% after 5 years. Employees can contribute up to the IRS annual limit.",
+      "keywords": ["retirement", "401k", "pension", "matching", "vesting"],
+      "faqs": [
+        {
+          "question": "Does the company offer a retirement plan?",
+          "answer": "Yes, the company offers a 401k retirement plan with matching contributions. The company matches 100% of employee contributions up to 4% of salary."
+        },
+        {
+          "question": "When am I eligible for 401k?",
+          "answer": "Employees are eligible for the 401k plan after 3 months of service."
+        },
+        {
+          "question": "What is the vesting schedule?",
+          "answer": "Vesting schedule: 0% after 1 year, 25% after 2 years, 50% after 3 years, 75% after 4 years, 100% after 5 years."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "category": "benefits",
+      "title": "Employee Assistance Program",
+      "content": "The Employee Assistance Program (EAP) provides confidential counseling and support services. Services include mental health counseling, financial planning, legal consultation, and work-life balance resources. EAP is available 24/7 at no cost to employees and their immediate family members. All services are completely confidential.",
+      "keywords": ["eap", "employee assistance", "counseling", "mental health", "support"],
+      "faqs": [
+        {
+          "question": "What is the Employee Assistance Program?",
+          "answer": "The EAP provides confidential counseling and support services including mental health counseling, financial planning, legal consultation, and work-life balance resources."
+        },
+        {
+          "question": "Is EAP confidential?",
+          "answer": "Yes, all EAP services are completely confidential and available 24/7 at no cost to employees and their immediate family members."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "category": "code_of_conduct",
+      "title": "Anti-Harassment Policy",
+      "content": "The company has zero tolerance for harassment of any kind. Harassment includes unwanted conduct based on race, gender, age, religion, disability, or any other protected characteristic. All complaints are investigated promptly and confidentially. Retaliation against anyone reporting harassment is strictly prohibited. Violations may result in disciplinary action up to termination.",
+      "keywords": ["harassment", "anti-harassment", "discrimination", "complaint", "retaliation"],
+      "faqs": [
+        {
+          "question": "What is the anti-harassment policy?",
+          "answer": "The company has zero tolerance for harassment of any kind. All complaints are investigated promptly and confidentially. Retaliation against anyone reporting harassment is strictly prohibited."
+        },
+        {
+          "question": "How do I report harassment?",
+          "answer": "Report harassment to HR or your manager. All complaints are investigated promptly and confidentially."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "category": "code_of_conduct",
+      "title": "Data Privacy and Security Policy",
+      "content": "Employees must protect all company and client data. Use strong passwords and change them regularly. Lock computer when away from desk. Do not share confidential information via unauthorized channels. Report any security breaches immediately to IT. Violation of data security policies may result in disciplinary action.",
+      "keywords": ["data privacy", "security", "password", "confidential", "data breach"],
+      "faqs": [
+        {
+          "question": "What are the data security policies?",
+          "answer": "Employees must protect all company and client data using strong passwords, locking computers when away, and not sharing confidential information via unauthorized channels."
+        },
+        {
+          "question": "What should I do if there's a security breach?",
+          "answer": "Report any security breaches immediately to IT."
+        }
+      ]
+    }
+  ]
+}

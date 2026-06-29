@@ -1,0 +1,413 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@company.com",
+      "password_hash": "$2b$10$XIXXxXxXxXxXxXxXxXxXxeXxXxXxXxXxXxXxXxXxXxXxX",
+      "first_name": "Admin",
+      "last_name": "User",
+      "role": "hr_manager",
+      "department": "HR",
+      "position": "HR Manager",
+      "employee_id": "HR001",
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "email": "hr@company.com",
+      "password_hash": "$2b$10$XIXXxXxXxXxXxXxXxXxXxeXxXxXxXxXxXxXxXxXxXxXxX",
+      "first_name": "Sarah",
+      "last_name": "Johnson",
+      "role": "hr",
+      "department": "HR",
+      "position": "HR Specialist",
+      "employee_id": "HR002",
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "email": "recruiter@company.com",
+      "password_hash": "$2b$10$XIXXxXxXxXxXxXxXxXxXxeXxXxXxXxXxXxXxXxXxXxXxX",
+      "first_name": "Mike",
+      "last_name": "Williams",
+      "role": "recruiter",
+      "department": "HR",
+      "position": "Recruiter",
+      "employee_id": "REC001",
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "email": "john.doe@company.com",
+      "password_hash": "$2b$10$XIXXxXxXxXxXxXxXxXxXxeXxXxXxXxXxXxXxXxXxXxXxX",
+      "first_name": "John",
+      "last_name": "Doe",
+      "role": "employee",
+      "department": "Engineering",
+      "position": "Software Engineer",
+      "employee_id": "EMP001",
+      "is_active": true
+    }
+  ],
+  "employees": [
+    {
+      "3": "dharshini@squareshift.co",
+      "4": "Looker",
+      "5": "Intern",
+      "7": "2026-06-03",
+      "8": "15000",
+      "id": 1
+    }
+  ],
+  "onboarding_checklist": [
+    {
+      "0": 1,
+      "1": "Upload ID Proof",
+      "2": "document",
+      "id": 1
+    },
+    {
+      "0": 1,
+      "1": "Upload Educational Certificates",
+      "2": "document",
+      "id": 2
+    },
+    {
+      "0": 1,
+      "1": "Sign NDA",
+      "2": "document",
+      "id": 3
+    },
+    {
+      "0": 1,
+      "1": "Complete HR Orientation",
+      "2": "orientation",
+      "id": 4
+    },
+    {
+      "0": 1,
+      "1": "Complete Security Training",
+      "2": "training",
+      "id": 5
+    },
+    {
+      "0": 1,
+      "1": "Receive Laptop",
+      "2": "provisioning",
+      "id": 6
+    },
+    {
+      "0": 1,
+      "1": "Complete Team Introduction",
+      "2": "orientation",
+      "id": 7
+    }
+  ],
+  "onboarding_progress": [
+    {
+      "0": 7,
+      "1": "2026-06-03",
+      "2": "2026-06-03",
+      "id": 1
+    }
+  ],
+  "policies": [],
+  "tickets": [],
+  "announcements": [],
+  "chat_history": [
+    {
+      "0": 1,
+      "1": "Hi ",
+      "2": "I couldn't find specific information about that in our policy database. Could you please rephrase your question or try asking about:\n\n• Leave policies (annual, sick, casual, maternity, paternity)\n• Insurance and benefits\n• Work from home guidelines\n• Travel policies\n• Payroll and bonuses\n• Working hours and holidays\n• Resignation process\n\nOr contact HR directly at hr@company.com for more specific assistance.",
+      "3": "[]",
+      "4": 0,
+      "id": 1
+    },
+    {
+      "0": 1,
+      "1": "work from home",
+      "2": "Standard remote work policy allows up to 2 days per week from home with manager approval. Full-time remote arrangements require special approval from HR and department head.",
+      "3": "[{\"title\":\"Work From Home Policy\",\"category\":\"wfh\"}]",
+      "4": 0.95,
+      "id": 2
+    },
+    {
+      "0": 1,
+      "1": "Maternity leave",
+      "2": "Eligible employees are entitled to 12 weeks of paid maternity leave. Leave can start up to 4 weeks before the expected due date. Eligibility requires at least 6 months of continuous service.",
+      "3": "[{\"title\":\"Maternity Leave Policy\",\"category\":\"leave\"}]",
+      "4": 0.95,
+      "id": 3
+    },
+    {
+      "0": 1,
+      "1": "paternity leave",
+      "2": "Eligible employees are entitled to 2 weeks of paid paternity leave within the first 6 months of the child's birth or adoption.",
+      "3": "[{\"title\":\"Paternity Leave Policy\",\"category\":\"leave\"}]",
+      "4": 0.95,
+      "id": 4
+    },
+    {
+      "0": 3,
+      "1": "What is the daily meal allowance for business travel?",
+      "2": "The daily meal allowance for business travel is $75 per day.",
+      "3": "[{\"title\":\"Travel Policy\",\"category\":\"travel\"}]",
+      "4": 0.95,
+      "id": 5
+    },
+    {
+      "0": 2,
+      "1": "How many annual leave days do I get?",
+      "2": "Full-time employees receive 20 days of paid annual leave per year. Part-time employees receive pro-rated leave based on their working hours.",
+      "3": "[{\"title\":\"Annual Leave Policy\",\"category\":\"leave\"}]",
+      "4": 0.95,
+      "id": 6
+    },
+    {
+      "id": 7,
+      "user_id": 2,
+      "question": "maternity leave",
+      "answer": "Eligible employees are entitled to 12 weeks of paid maternity leave. Leave can start up to 4 weeks before the expected due date. Eligibility requires at least 6 months of continuous service.",
+      "context_used": "[{\"title\":\"Maternity Leave Policy\",\"category\":\"leave\"}]",
+      "confidence_score": 0.95,
+      "created_at": "2026-06-29T05:13:52.237Z"
+    },
+    {
+      "id": 8,
+      "user_id": 2,
+      "question": "work from home",
+      "answer": "Standard remote work policy allows up to 2 days per week from home with manager approval. Full-time remote arrangements require special approval from HR and department head.",
+      "context_used": "[{\"title\":\"Work From Home Policy\",\"category\":\"wfh\"}]",
+      "confidence_score": 0.95,
+      "created_at": "2026-06-29T05:13:52.283Z"
+    },
+    {
+      "id": 9,
+      "user_id": 3,
+      "question": "hi",
+      "answer": "Eligible employees are entitled to 2 weeks of paid paternity leave within the first 6 months of the child's birth or adoption.",
+      "context_used": "[{\"title\":\"Paternity Leave Policy\",\"category\":\"leave\"}]",
+      "confidence_score": 0.95,
+      "created_at": "2026-06-29T05:15:58.071Z"
+    },
+    {
+      "id": 10,
+      "user_id": 3,
+      "question": "How long is maternity leave?",
+      "answer": "Eligible employees are entitled to 12 weeks of paid maternity leave. Leave can start up to 4 weeks before the expected due date. Eligibility requires at least 6 months of continuous service.",
+      "context_used": "[{\"title\":\"Maternity Leave Policy\",\"category\":\"leave\"}]",
+      "confidence_score": 0.95,
+      "created_at": "2026-06-29T05:16:06.556Z"
+    },
+    {
+      "id": 11,
+      "user_id": 3,
+      "question": "hello",
+      "answer": "I couldn't find specific information about that in our policy database. Could you please rephrase your question or try asking about:\n\n• Leave policies (annual, sick, casual, maternity, paternity)\n• Insurance and benefits\n• Work from home guidelines\n• Travel policies\n• Payroll and bonuses\n• Working hours and holidays\n• Resignation process\n\nOr contact HR directly at hr@company.com for more specific assistance.",
+      "context_used": "[]",
+      "confidence_score": 0,
+      "created_at": "2026-06-29T05:16:09.560Z"
+    },
+    {
+      "id": 12,
+      "user_id": 3,
+      "question": "do i have how many days work from home",
+      "answer": "Standard remote work policy allows up to 2 days per week from home with manager approval. Full-time remote arrangements require special approval from HR and department head.",
+      "context_used": "[{\"title\":\"Work From Home Policy\",\"category\":\"wfh\"}]",
+      "confidence_score": 0.95,
+      "created_at": "2026-06-29T05:16:32.946Z"
+    },
+    {
+      "id": 13,
+      "user_id": 2,
+      "question": "How long is maternity leave?",
+      "answer": "Eligible employees are entitled to 12 weeks of paid maternity leave. Leave can start up to 4 weeks before the expected due date. Eligibility requires at least 6 months of continuous service.",
+      "context_used": "[{\"title\":\"Maternity Leave Policy\",\"category\":\"leave\"}]",
+      "confidence_score": 0.95,
+      "created_at": "2026-06-29T05:16:46.387Z"
+    },
+    {
+      "id": 14,
+      "user_id": 2,
+      "question": "work from home",
+      "answer": "Standard remote work policy allows up to 2 days per week from home with manager approval. Full-time remote arrangements require special approval from HR and department head.",
+      "context_used": "[{\"title\":\"Work From Home Policy\",\"category\":\"wfh\"}]",
+      "confidence_score": 0.95,
+      "created_at": "2026-06-29T05:16:46.398Z"
+    },
+    {
+      "id": 15,
+      "user_id": 3,
+      "question": "What is the anti-harassment policy?",
+      "answer": "The company has zero tolerance for harassment of any kind. All complaints are investigated promptly and confidentially. Retaliation against anyone reporting harassment is strictly prohibited.",
+      "context_used": "[{\"title\":\"Anti-Harassment Policy\",\"category\":\"code_of_conduct\"}]",
+      "confidence_score": 0.95,
+      "created_at": "2026-06-29T05:17:47.783Z"
+    },
+    {
+      "id": 16,
+      "user_id": 2,
+      "question": "hi",
+      "answer": "Hello! How can I help you today?",
+      "context_used": "{\"model\":\"gemini-2.5-flash-lite\",\"sources\":[]}",
+      "confidence_score": 1,
+      "created_at": "2026-06-29T05:22:06.406Z"
+    },
+    {
+      "id": 17,
+      "user_id": 2,
+      "question": "How many annual leave days do I get?",
+      "answer": "Full-time employees receive 20 days of paid annual leave per year. Part-time employees receive pro-rated leave based on their working hours.",
+      "context_used": "{\"model\":\"gemini-2.5-flash-lite\",\"sources\":[]}",
+      "confidence_score": 1,
+      "created_at": "2026-06-29T05:22:27.147Z"
+    },
+    {
+      "id": 18,
+      "user_id": 3,
+      "question": "hi",
+      "answer": "Hello! How can I help you today?",
+      "context_used": "{\"model\":\"gemini-2.5-flash-lite\",\"sources\":[]}",
+      "confidence_score": 1,
+      "created_at": "2026-06-29T05:23:34.675Z"
+    },
+    {
+      "id": 19,
+      "user_id": 3,
+      "question": "I joined on 15th September. How many annual leaves will I get this year?",
+      "answer": "As you joined on 15th September, you will receive pro-rated annual leave for the remainder of the year. The exact amount will depend on your employment status (full-time or part-time) and your working hours. Please refer to the Annual Leave Policy for details on how part-time leave is calculated.",
+      "context_used": "{\"model\":\"gemini-2.5-flash-lite\",\"sources\":[]}",
+      "confidence_score": 1,
+      "created_at": "2026-06-29T05:24:25.660Z"
+    },
+    {
+      "id": 20,
+      "user_id": 3,
+      "question": "I am on probation, I want to work from home for 3 days next week, and then take 5 days of annual leave. Is this allowed?",
+      "answer": "The Work From Home Policy states that eligible positions can work from home up to 2 days per week with manager approval. Full-time remote arrangements require special approval from HR and the department head. The policy does not mention any specific restrictions for employees on probation regarding working from home.\n\nFor annual leave, requests must be submitted at least 2 weeks in advance through the HR Portal and are subject to manager approval. The policy does not mention any specific restrictions for employees on probation regarding annual leave.\n\nYou will need to discuss your request for 3 days of work from home and 5 days of annual leave with your manager.",
+      "context_used": "{\"model\":\"gemini-2.5-flash-lite\",\"sources\":[]}",
+      "confidence_score": 1,
+      "created_at": "2026-06-29T05:25:43.434Z"
+    },
+    {
+      "id": 21,
+      "user_id": 3,
+      "question": "My manager told me I only have a 30-day notice period, but my employment contract says 60 days. Which one should I follow?",
+      "answer": "The company policy states that the resignation notice period is 2 weeks for all employees. For discrepancies, please contact HR at hr@company.com.",
+      "context_used": "{\"model\":\"gemini-2.5-flash-lite\",\"sources\":[]}",
+      "confidence_score": 1,
+      "created_at": "2026-06-29T05:26:10.964Z"
+    },
+    {
+      "id": 22,
+      "user_id": 3,
+      "question": "What is the company's pet adoption leave policy?",
+      "answer": "I do not have that information. Please contact HR at hr@company.com.",
+      "context_used": "{\"model\":\"gemini-2.5-flash-lite\",\"sources\":[]}",
+      "confidence_score": 1,
+      "created_at": "2026-06-29T05:26:34.153Z"
+    },
+    {
+      "id": 23,
+      "user_id": 3,
+      "question": "forgot to mark attendance for two days, my manager is on leave, payroll closes tomorrow, and I also want to apply for annual leave next week. What should I do?",
+      "answer": "To address the attendance issue, please contact HR at hr@company.com as your manager is on leave and payroll is closing tomorrow.\n\nFor your annual leave application next week, please submit your request through the HR Portal at least 2 weeks in advance. Since you are requesting it less than two weeks in advance, please also reach out to HR at hr@company.com to discuss your situation.",
+      "context_used": "{\"model\":\"gemini-2.5-flash-lite\",\"sources\":[]}",
+      "confidence_score": 1,
+      "created_at": "2026-06-29T05:26:55.560Z"
+    }
+  ],
+  "chat_analytics": [
+    {
+      "id": 1,
+      "question_text": "maternity leave",
+      "question_category": "leave",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:13:52.246Z"
+    },
+    {
+      "id": 2,
+      "question_text": "work from home",
+      "question_category": "wfh",
+      "ask_count": 2,
+      "last_asked": "2026-06-29T05:16:46.400Z"
+    },
+    {
+      "id": 3,
+      "question_text": "hi",
+      "question_category": "leave",
+      "ask_count": 3,
+      "last_asked": "2026-06-29T05:23:34.680Z"
+    },
+    {
+      "id": 4,
+      "question_text": "how long is maternity leave?",
+      "question_category": "leave",
+      "ask_count": 2,
+      "last_asked": "2026-06-29T05:16:46.391Z"
+    },
+    {
+      "id": 5,
+      "question_text": "hello",
+      "question_category": "general",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:16:09.562Z"
+    },
+    {
+      "id": 6,
+      "question_text": "do i have how many days work from home",
+      "question_category": "wfh",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:16:32.953Z"
+    },
+    {
+      "id": 7,
+      "question_text": "what is the anti-harassment policy?",
+      "question_category": "code_of_conduct",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:17:47.787Z"
+    },
+    {
+      "id": 8,
+      "question_text": "how many annual leave days do i get?",
+      "question_category": "general",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:22:27.154Z"
+    },
+    {
+      "id": 9,
+      "question_text": "i joined on 15th september. how many annual leaves will i get this year?",
+      "question_category": "general",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:24:25.666Z"
+    },
+    {
+      "id": 10,
+      "question_text": "i am on probation, i want to work from home for 3 days next week, and then take 5 days of annual leave. is this allowed?",
+      "question_category": "general",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:25:43.454Z"
+    },
+    {
+      "id": 11,
+      "question_text": "my manager told me i only have a 30-day notice period, but my employment contract says 60 days. which one should i follow?",
+      "question_category": "general",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:26:10.969Z"
+    },
+    {
+      "id": 12,
+      "question_text": "what is the company's pet adoption leave policy?",
+      "question_category": "general",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:26:34.161Z"
+    },
+    {
+      "id": 13,
+      "question_text": "forgot to mark attendance for two days, my manager is on leave, payroll closes tomorrow, and i also want to apply for annual leave next week. what should i do?",
+      "question_category": "general",
+      "ask_count": 1,
+      "last_asked": "2026-06-29T05:26:55.566Z"
+    }
+  ]
+}
